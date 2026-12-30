@@ -49,6 +49,17 @@ h3{color:var(--accent);margin-bottom:.5rem}
 .card ul{list-style:none}
 .card li{padding:.2rem 0;font-size:.95rem}
 .card li::before{content:"▸ ";color:var(--accent2)}
+.card img{
+  max-width:100%;          /* never overflow the card */
+  height:auto;
+  display:block;           /* removes inline baseline quirks */
+  margin-inline:auto;      /* <-- centers it */
+  max-height:700px;
+  width:auto;
+}
+.card { width:fit-content }   /* card hugs its content */
+.grid-container{ justify-items:center }   /* shrunken cards center in their cells */
+.card {margin-inline:auto;}
 
 /* ================= LIVE STATUS (Uptime Kuma) ================= */
 .status-note{color:var(--muted);font-size:.9rem;margin:-1rem 0 1.5rem}
