@@ -1,5 +1,5 @@
 // ---------- Typing effect in hero ----------
-const phrases = ["My Homelab", "Homelab Tour", "10GbE Everything"];
+const phrases = ["My Homelab"];
 let pi = 0, ci = 0;
 function type(){
   const el = document.querySelector(".typing");

@@ -12,90 +12,48 @@
 
 <header class="hero">
   <h1 class="hero-title"><span class="typing"></span><span class="cursor">|</span></h1>
-  <p class="hero-sub">24 servers, 10GbE backbone, zero patience for cloud bills.</p>
-  <a href="#topology" class="btn">Explore the rack ↓</a>
+  <p class="hero-sub">Elliott Wise</p>
+  <a href="#hardware" class="btn">Explore the rack ↓</a>
 </header>
-
-<!-- ============ ANIMATED NETWORK TOPOLOGY (SVG) ============ -->
-<section id="topology" class="section">
-  <h2 class="reveal">Network Topology</h2>
-  <div class="diagram-wrap reveal">
-    <svg viewBox="0 0 800 420" class="topo" aria-label="Homelab network diagram">
-      <!-- links -->
-      <line class="link" x1="400" y1="90"  x2="150" y2="220"/>
-      <line class="link" x1="400" y1="90"  x2="650" y2="220"/>
-      <line class="link" x1="400" y1="90"  x2="400" y2="220"/>
-      <line class="link" x1="150" y1="220" x2="80"  y2="350"/>
-      <line class="link" x1="400" y1="220" x2="320" y2="350"/>
-      <line class="link" x1="400" y1="220" x2="480" y2="350"/>
-      <line class="link" x1="650" y1="220" x2="720" y2="350"/>
-
-      <!-- nodes -->
-      <g class="node">
-        <circle cx="400" cy="90" r="34"/>
-        <text x="400" y="95">USW&nbsp;Pro</text>
-      </g>
-      <g class="node">
-        <circle cx="150" cy="220" r="30"/>
-        <text x="150" y="225">pfSense</text>
-      </g>
-      <g class="node">
-        <circle cx="400" cy="220" r="30"/>
-        <text x="400" y="225">Proxmox</text>
-      </g>
-      <g class="node">
-        <circle cx="650" cy="220" r="30"/>
-        <text x="650" y="225">NAS</text>
-      </g>
-      <g class="node small-node">
-        <circle cx="80"  cy="350" r="22"/>
-        <text x="80" y="354">k8s</text>
-      </g>
-      <g class="node small-node">
-        <circle cx="320" cy="350" r="22"/>
-        <text x="320" y="354">VMs</text>
-      </g>
-      <g class="node small-node">
-        <circle cx="480" cy="350" r="22"/>
-        <text x="480" y="354">Docker</text>
-      </g>
-      <g class="node small-node">
-        <circle cx="720" cy="350" r="22"/>
-        <text x="720" y="354">Backups</text>
-      </g>
-
-      <!-- packets travelling along links -->
-      <circle class="packet" r="5">
-        <animateMotion dur="3s" repeatCount="indefinite" path="M400,90 L150,220"/>
-      </circle>
-      <circle class="packet p2" r="5">
-        <animateMotion dur="4s" repeatCount="indefinite" path="M400,90 L650,220"/>
-      </circle>
-      <circle class="packet p3" r="5">
-        <animateMotion dur="2.5s" repeatCount="indefinite" path="M150,220 L80,350"/>
-      </circle>
-    </svg>
-  </div>
-</section>
 
 <!-- ============ HARDWARE / RACK ============ -->
 <section id="hardware" class="section">
   <h2 class="reveal">The Hardware</h2>
   <div class="grid">
     <article class="card reveal" data-tilt>
-      <h3>Rack · 19" 12U</h3>
-      <p>Living room closet, surprisingly quiet after fan mods.</p>
-      <ul><li>Dell R730xd · 2×Xeon, 256GB</li><li>UniFi UDM Pro + USW-Pro-24</li><li>Synology DS923+ with 4×8TB</li></ul>
+      <h3>Vertical Rack · 4U</h3>
+      <p>Guest room closet</p>
+      <ul><li>Lenovo x3550 M5 · 2x Xeon E5-2650 v4 · 32GB</li><li>Lenovo ThinkServer · E3-1226 v3 · 32GB · 2x 4TB WD Red Pro</li><li>Lenovo ThinkCentre m710q · 8GB</li></ul>
     </article>
     <article class="card reveal" data-tilt>
       <h3>Networking</h3>
-      <p>pfSense router, VLANs for everything that must not talk to anything.</p>
-      <ul><li>2.5GbE to the desktop, 10GbE backbone</li><li>WireGuard VPN out of the house</li></ul>
+      <p>OPNSense Router on the ThinkCentre, bare metal</p>
+      <ul><li>WiFi to my workstation, 2.5GbE backbone</li><li>Tailscale + WireGuard out of the house</li></ul>
+    </article>
+  </div>
+<section id="hardware" class="section">
+  <article class="card reveal" data-tilt>
+      <img src="images/lab.jpg" alt="An image of my homelab" width="614.4" height="816" class="center">
+  </article>
+</section>
+
+<!-- ============ SOFTWARE ============ -->
+<section id="hardware" class="section">
+  <h2 class="reveal">Software</h2>
+  <h3 class="reveal">Run on my Proxmox cluster</h3>
+  <br>
+  <div class="grid">
+    <article class="card reveal" data-tilt>
+      <h3>Core Stack</h3>
+      <ul><li>Pi-Hole</li><li>Traefik</li><li>Headscale + Headplane</li><li>WireGuard</li><li>Mailcow</li></ul>
     </article>
     <article class="card reveal" data-tilt>
-      <h3>Services</h3>
-      <p>Self-hosted, because the cloud is expensive and my data is boring.</p>
-      <ul><li>Jellyfin · Nextcloud · Home Assistant</li><li>Proxmox VMs + Docker services</li><li>Grafana + Prometheus dashboards</li></ul>
+      <h3>Files/Media/Backups</h3>
+      <ul><li>Nextcloud</li><li>Immich</li><li>Jellyfin</li><li>Proxmox Backup Server</li></ul>
+    </article>
+    <article class="card reveal" data-tilt>
+      <h3>Other</h3>
+      <ul><li>DiscoPanel</li><li>Matrix Homeserver</li><li>Wordpress</li><li>Actual Budget</li></ul>
     </article>
   </div>
 </section>
@@ -118,7 +76,9 @@
   </div>
 </section>
 
-<footer>Built with vanilla HTML/CSS/JS · No tracking · <a href="#top">↑ back to top</a></footer>
+<a href="updates.html" class="footerbutton">Site Updates</a>
+<br>
+<footer class="card reveal">Built using vanilla HTML/CSS/JS with the help of Qwen4-35B-A7B on my workstation · No tracking · <a href="#top">↑ back to top</a></footer>
 
 <script src="script.js"></script>
 </body>
