@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Update Log</title>
+<link rel="stylesheet" href="style.css?v=20261230" />
+</head>
+<body class="page-updates">
+
+<canvas id="bg-canvas"></canvas>
+
+<header class="hero hero-compact">
+  <h1 class="hero-title"><span class="typing typing2"></span><span class="cursor">|</span></h1>
+  <p class="hero-sub">Repo commit history</p>
+</header>
+
+<section id="changelog" class="section">
+  <h2 class="reveal">What Changed <span class="live-badge" id="logBadge">···</span></h2>
+  <p class="reveal status-note" id="logNote"></p>
+  <div id="timeline" class="timeline"></div>
+  <br>
+  <div class="more-wrap"><button id="loadMore" class="footerbutton">Load older commits ↓</button></div>
+</section>
+
+<a href="index.html" class="footerbutton">Home</a>
+<br>
+<footer class="card reveal">Built using vanilla HTML/CSS/JS with the help of Qwen4-35B-A7B on my workstation · No tracking · <a href="#top">↑ back to top</a></footer>
+
+
+<script src="updates.js"></script>
+</body>
+</html>
