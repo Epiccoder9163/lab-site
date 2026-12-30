@@ -96,3 +96,16 @@ footer a{color:var(--accent)}
 /* bigger load-more button with room around it */
 .page-updates .more-wrap{text-align:center;padding-top:3rem}
 .page-updates .load-more{margin-top:0;display:inline-block;font-size:1.05rem;padding:.9rem 2rem}
+
+/* commit cards: roomy, clearly separated */
+.page-updates .commit{background:var(--panel);border:1px solid #ffffff14;border-left:4px solid var(--accent);
+  border-radius:16px;padding:1.6rem 1.9rem;line-height:1.7;
+  transition:border-color .3s,transform .3s,box-shadow .3s}
+.page-updates .commit:hover{border-color:var(--accent);transform:translateX(6px);box-shadow:0 8px 30px #38bdf81a}
+.page-updates .commit-head{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;margin-bottom:.9rem;
+  font-size:1.12rem;font-weight:600}
+.page-updates .tag{font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+  padding:.3rem .75rem;border-radius:99px;color:#04121f}
+.tag-feat{background:#34d399}.tag-fix{background:#f87171}.tag-docs{background:#38bdf8}
+.tag-style{background:#a78bfa}.tag-perf{background:#fb923c}.tag-refactor,.tag-chore,.tag-test,.tag-ci{background:#94a3b8}
+.tag-breaking{outline:2px solid #f87171;outline-offset:2px}
