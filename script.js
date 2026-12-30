@@ -110,7 +110,7 @@ const latestBeat = beats => beats.length ? [...beats].sort((a,b) => a.time < b.t
 function updateVitals(monitors, heartbeatList){
   // Fleet uptime: % of all recent heartbeats that were UP (status 1)
   let totalBeats = 0, upBeats = 0;
-  let onlineNow = 0, downOrPending = 0;
+  let onlineNow = 0, downNow = 0;
   const pings = [];
   for(const m of monitors){
     const beats = heartbeatList[m.id] || [];
@@ -120,7 +120,9 @@ function updateVitals(monitors, heartbeatList){
       if(b.ping != null) pings.push(b.ping);
     }
     const newest = latestBeat(beats);
-    if(newest && newest.status === 1) onlineNow++; else downOrPending++;
+    if(newest && newest.status === 1) onlineNow++;
+    else if(newest && newest.status === 0) downNow++; // only true "down" alerts the badge
+    // pending (2) and maintenance (3) are intentionally not counted as degraded
   }
 
   setStat("vUptime", totalBeats ? upBeats / totalBeats * 100 : 0, 2);
@@ -128,12 +130,19 @@ function updateVitals(monitors, heartbeatList){
   setStat("vPing", pings.length ? Math.round(pings.reduce((a,b)=>a+b,0)/pings.length) : 0, 0);
   setStat("vTotal", monitors.length, 0);
 
-  // Badge: LIVE when every monitor is up, DEGRADED otherwise
+  // Badge: DEGRADED only when a monitor is actually DOWN.
+  // Pending and maintenance states stay green (they're expected, not incidents).
   const badge = document.getElementById("vitalsBadge");
   if(badge){
-    const healthy = monitors.length > 0 && downOrPending === 0;
-    badge.textContent = healthy ? "LIVE" : "DEGRADED";
-    badge.classList.toggle("badge-bad", !healthy);
+    if(!monitors.length){
+      badge.textContent = "NO DATA";
+      badge.classList.toggle("badge-bad", false);
+      badge.classList.toggle("badge-idle", true);
+    }else{
+      badge.textContent = downNow > 0 ? "DEGRADED" : "LIVE";
+      badge.classList.toggle("badge-bad", downNow > 0);
+      badge.classList.toggle("badge-idle", false);
+    }
   }
 }
 

@@ -76,6 +76,7 @@ h2{font-size:2rem;margin-bottom:2rem;border-left:4px solid var(--accent);padding
   color:#34d399;border:1px solid #34d399;border-radius:99px;padding:.25em .8em;margin-left:.5rem;
   animation:pulse-up 2.5s infinite}
 .live-badge.badge-bad{color:#f87171;border-color:#f87171;animation-duration:1.2s}
+.live-badge.badge-idle{color:var(--muted);border-color:var(--muted);animation:none}
 
 /* ================= STATS ================= */
 .stat-row{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-around}
