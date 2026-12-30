@@ -6,7 +6,7 @@ function type(){
   const phrase = phrases[pi];
   el.textContent = phrase.slice(0, ci);
   if (ci++ < phrase.length) { setTimeout(type, 80); }
-  else { pi = (pi + 1) % phrases.length; ci = 0; setTimeout(type, 2500); }
+  else if (phrases.length > 1) { pi = (pi + 1) % phrases.length; ci = 0; setTimeout(type, 2500); }
 }
 type();
 
